@@ -6,12 +6,25 @@ import {
   LOGIN_FORM_FIELDS,
   REGISTRY_FORM_FIELDS,
 } from '@/src/components/auth/AuthFormFields';
+import { registration, type AuthState } from '../components/auth/authSlice';
+import { useDispatch } from 'react-redux';
 
 export function Auth() {
   const [isRegistration, setIsRegistration] = useState<boolean>(false);
+  const dispatch = useDispatch();
+
+  const registry = (data: unknown) => dispatch(registration(data as AuthState));
 
   const formSubmit = (e: SubmitEvent<HTMLFormElement>) => {
-    console.log(e);
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData);
+
+    if (isRegistration) {
+      registry(data);
+      return;
+    }
   };
 
   return (
